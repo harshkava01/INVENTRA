@@ -1,0 +1,165 @@
+/* orders.css — styles specific to the Orders page.
+   Builds on styles.css, products.css, and purchases.css (buttons, filters, table,
+   line-items builder, modal, pagination, view-grid) */
+
+/* ---- order status badges ---- */
+.badge-pending{ background:var(--purple-bg); color:var(--purple); }
+.badge-processing{ background:var(--blue-bg); color:var(--blue); }
+.badge-shipped{ background:var(--orange-bg); color:#b45309; }
+.badge-delivered{ background:#e2f8ea; color:#16a34a; }
+.badge-cancelled{ background:var(--red-bg); color:var(--red); }
+
+.badge-unpaid{ background:var(--red-bg); color:var(--red); }
+.badge-payment-partial{ background:var(--orange-bg); color:#b45309; }
+.badge-paid{ background:#e2f8ea; color:#16a34a; }
+.badge-refunded{ background:#eef0f2; color:var(--text-sub); }
+
+/* ---- table cells ---- */
+.order-number{ font-weight:700; color:var(--text-main); }
+.order-date{ color:var(--text-sub); font-size:12.5px; white-space:nowrap; }
+.order-items-count{ color:var(--text-sub); font-size:12.5px; }
+.order-amount{ font-weight:700; }
+
+.customer-cell{ display:flex; flex-direction:column; min-width:0; }
+.customer-cell strong{
+  font-size:13px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:200px;
+}
+.customer-cell span{ font-size:11.5px; color:var(--text-sub); }
+
+/* ---- view modal: order progress tracker ---- */
+.order-tracker{
+  display:flex;
+  align-items:center;
+  margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.order-tracker-step{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  position:relative;
+  text-align:center;
+}
+.order-tracker-step::before{
+  content:'';
+  position:absolute;
+  top:14px;
+  left:-50%;
+  width:100%;
+  height:2px;
+  background:var(--border);
+  z-index:0;
+}
+.order-tracker-step:first-child::before{ display:none; }
+.order-tracker-dot{
+  width:28px; height:28px;
+  border-radius:50%;
+  background:#eef0f2;
+  color:var(--text-faint);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px;
+  position:relative;
+  z-index:1;
+  border:2px solid #fff;
+}
+.order-tracker-label{ font-size:11.5px; color:var(--text-sub); font-weight:600; }
+
+.order-tracker-step.done .order-tracker-dot{ background:var(--green); color:#fff; }
+.order-tracker-step.done::before{ background:var(--green); }
+.order-tracker-step.current .order-tracker-dot{ background:var(--green-bg); color:var(--green); border-color:var(--green); }
+.order-tracker-step.current .order-tracker-label{ color:var(--text-main); }
+.order-tracker.cancelled .order-tracker-dot{ background:var(--red-bg); color:var(--red); }
+.order-tracker.cancelled .order-tracker-step::before{ background:var(--red-bg); }
+
+.view-shipping-block{
+  margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.view-shipping-block label{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--text-faint);
+  font-weight:600;
+  margin-bottom:6px;
+}
+.view-shipping-block p{ font-size:13.5px; color:var(--text-main); line-height:1.5; }
+
+@media (max-width:640px){
+  .order-tracker{ flex-wrap:wrap; gap:16px 0; }
+  .order-tracker-step{ flex:0 0 33.33%; }
+}
+
+/* Searchable product combobox on each order line item */
+.line-items-table input.li-product-search{
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:7px 9px;
+  font-size:12.5px;
+  width:100%;
+  font-family:inherit;
+  outline:none;
+}
+.line-items-table input.li-product-search:focus{
+  border-color:var(--green);
+  box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+}
+.line-items-table input.li-sku[readonly]{
+  background:#f4f6f5;
+  color:var(--text-faint);
+  cursor:not-allowed;
+}
+
+/* Floating results panel - appended to <body> and positioned via JS,
+   so it isn't clipped by the line-items table's scroll wrapper. */
+.li-product-panel{
+  position:fixed;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  box-shadow:0 12px 28px rgba(16,24,32,.14);
+  max-height:240px;
+  overflow-y:auto;
+  z-index:1000;
+  padding:4px;
+}
+.li-product-option{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:8px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.li-product-option:hover{ background:#f2f4f6; }
+.li-product-option-name{ font-size:12.5px; font-weight:600; color:var(--text-main); }
+.li-product-option-meta{ font-size:11px; color:var(--text-faint); }
+.li-product-empty{ padding:12px 10px; font-size:12.5px; color:var(--text-faint); text-align:center; }
+
+/* Live "N products · N units currently in inventory" line above the
+   line-items table - refreshed every time the modal opens and whenever
+   the product catalog is reloaded. */
+.stock-summary-line{
+  font-size:11.5px;
+  color:var(--text-faint);
+  margin:-4px 0 10px;
+}
+
+/* Per-row "N available" hint shown under the Qty field once a product is
+   selected - reflects the live stock figure (already net of past orders
+   and past purchases, since it's read fresh from the Products table). */
+.li-stock-hint{
+  display:block;
+  font-size:10.5px;
+  color:var(--text-faint);
+  margin-top:4px;
+  white-space:nowrap;
+}
+.li-stock-hint.warn{ color:var(--red); font-weight:600; }

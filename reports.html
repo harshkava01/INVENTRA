@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="reports.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+     
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item active">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Reports</h2>
+          <p>Track performance across sales, inventory, purchases, customers, and staff.</p>
+        </div>
+        <button class="btn-primary" id="exportReportBtn">
+          <i class="fa-solid fa-download"></i> Export CSV
+        </button>
+      </div>
+
+      <!-- Report type tabs -->
+      <div class="report-tabs" id="reportTabs">
+        <button class="report-tab active" data-report="sales"><i class="fa-solid fa-chart-line"></i> Sales</button>
+        <button class="report-tab" data-report="inventory"><i class="fa-solid fa-warehouse"></i> Inventory</button>
+        <button class="report-tab" data-report="customers"><i class="fa-solid fa-users"></i> Customers</button>
+        <button class="report-tab" data-report="employees"><i class="fa-solid fa-user-tie"></i> Employees</button>
+      </div>
+
+      <!-- Date range bar -->
+      <div class="card filters-bar report-range-bar">
+        <div class="report-range-label">
+          <i class="fa-solid fa-calendar-days"></i> Date range
+        </div>
+        <select class="pill-select" id="reportRangeFilter">
+          <option value="7d">Last 7 Days</option>
+          <option value="30d" selected>Last 30 Days</option>
+          <option value="quarter">This Quarter</option>
+          <option value="year">This Year</option>
+          <option value="all">All Time</option>
+        </select>
+        <span class="report-range-note" id="reportRangeNote">Showing data for the last 30 days</span>
+      </div>
+
+      <!-- Stat cards (populated per report type) -->
+      <section class="stats-grid product-stats" id="reportStatsGrid"></section>
+
+      <!-- Charts row -->
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3 id="trendChartTitle">Sales Trend</h3>
+            <div class="card-head-actions">
+              <div class="view-toggle" id="trendViewToggle">
+                <button class="view-toggle-btn active" data-view="chart" title="Chart view"><i class="fa-solid fa-chart-line"></i></button>
+                <button class="view-toggle-btn" data-view="table" title="Table view"><i class="fa-solid fa-table-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-wrap" id="trendChartView">
+            <canvas id="trendChart"></canvas>
+          </div>
+
+          <div class="data-table-view" id="trendTableView" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Period</th><th>Value</th></tr>
+                </thead>
+                <tbody id="trendTableBody">
+                  <tr class="empty-row"><td colspan="2">No data yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 id="breakdownChartTitle">Breakdown by Category</h3>
+            <div class="card-head-actions">
+              <div class="view-toggle" id="breakdownViewToggle">
+                <button class="view-toggle-btn active" data-view="chart" title="Chart view"><i class="fa-solid fa-chart-pie"></i></button>
+                <button class="view-toggle-btn" data-view="table" title="Table view"><i class="fa-solid fa-table-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="donut-wrap" id="breakdownChartView">
+            <div class="donut-chart-holder"><canvas id="breakdownChart"></canvas></div>
+            <ul class="legend" id="breakdownLegend">
+              <li class="empty-row-legend">No data yet</li>
+            </ul>
+          </div>
+
+          <div class="data-table-view" id="breakdownTableView" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Segment</th><th>Share</th><th>Value</th></tr>
+                </thead>
+                <tbody id="breakdownTableBody">
+                  <tr class="empty-row"><td colspan="3">No data yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed report table -->
+      <div class="card table-card">
+        <div class="card-head">
+          <h3 id="detailTableTitle">Sales Detail</h3>
+          <span class="product-count-pill" id="detailRowCount">0 records</span>
+        </div>
+        <div class="table-wrap">
+          <table class="products-table" id="detailTable">
+            <thead id="detailTableHead"></thead>
+            <tbody id="detailTableBody">
+              <tr class="table-empty"><td colspan="6">No data yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 records</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="5">5 / page</option>
+            <option value="10" selected>10 / page</option>
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="reports.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

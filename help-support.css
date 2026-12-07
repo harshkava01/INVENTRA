@@ -1,0 +1,157 @@
+/* help-support.css — styles specific to the Help & Support page.
+   Builds on styles.css, products.css, purchases.css, and customers.css
+   (buttons, filters, table, modal, pagination, grid-3/span-2, badges) */
+
+/* ---- quick resource cards ---- */
+.help-resource-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:18px;
+  margin-bottom:20px;
+}
+@media (max-width: 1024px){
+  .help-resource-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px){
+  .help-resource-grid{ grid-template-columns: 1fr; }
+}
+.help-resource-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding:16px;
+  box-shadow: var(--shadow);
+  text-decoration:none;
+  color:inherit;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.help-resource-card:hover{ border-color: var(--green); transform: translateY(-1px); }
+.help-resource-icon{
+  width:42px; height:42px;
+  border-radius:11px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.help-resource-card strong{ display:block; font-size:13.5px; font-weight:700; }
+.help-resource-card span{ display:block; font-size:11.5px; color:var(--text-sub); margin-top:2px; }
+
+/* ---- FAQ search + chips ---- */
+.faq-search{ margin-bottom:14px; }
+.faq-category-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:16px;
+}
+.faq-chip{
+  padding:7px 14px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--card-bg);
+  color:var(--text-sub);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.faq-chip:hover{ background:#f5f6f8; }
+.faq-chip.active{
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color:#fff;
+}
+
+/* ---- FAQ accordion ---- */
+.faq-list{ display:flex; flex-direction:column; gap:8px; }
+.faq-item{
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.faq-question{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  font-size:13.5px;
+  font-weight:600;
+  background:var(--card-bg);
+}
+.faq-question .faq-category-tag{
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--text-faint);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  margin-right:8px;
+}
+.faq-question i.faq-chevron{
+  color:var(--text-faint);
+  font-size:12px;
+  transition: transform .2s ease;
+  flex-shrink:0;
+}
+.faq-item.open .faq-chevron{ transform: rotate(180deg); }
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .2s ease;
+  background:#fafbfc;
+}
+.faq-item.open .faq-answer{ max-height:400px; }
+.faq-answer-inner{
+  padding:0 16px 16px;
+  font-size:12.5px;
+  color:var(--text-sub);
+  line-height:1.6;
+}
+
+/* ---- contact options (sidebar card) ---- */
+.contact-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.contact-option:last-of-type{ border-bottom:none; }
+.contact-option-icon{
+  width:36px; height:36px;
+  border-radius:10px;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:14px;
+  flex-shrink:0;
+}
+.contact-option strong{ display:block; font-size:13px; font-weight:600; }
+.contact-option span{ display:block; font-size:11.5px; color:var(--text-sub); margin-top:1px; }
+.help-full-width-btn{ width:100%; justify-content:center; margin-top:16px; }
+
+/* ---- tickets section head spacing ---- */
+.help-tickets-head{ margin-top:8px; }
+.help-tickets-head h3{ font-size:16px; font-weight:700; }
+.help-tickets-head p{ font-size:12.5px; color:var(--text-sub); margin-top:2px; }
+
+/* ---- priority badges ---- */
+.badge-priority{
+  font-size:11px; font-weight:700;
+  padding:5px 11px; border-radius:20px;
+  display:inline-block; white-space:nowrap;
+}
+.badge-priority-low{ background:#eef0f2; color:var(--text-sub); }
+.badge-priority-medium{ background:var(--blue-bg); color:var(--blue); }
+.badge-priority-high{ background:var(--orange-bg); color:#b45309; }
+.badge-priority-urgent{ background:var(--red-bg); color:var(--red); }
+
+/* ---- ticket status badges (extends badge-status) ---- */
+.badge-open{ background:var(--blue-bg); color:var(--blue); }
+.badge-in-progress{ background:var(--orange-bg); color:#b45309; }
+.badge-resolved{ background:#e2f8ea; color:#16a34a; }
+.badge-closed{ background:#eef0f2; color:var(--text-sub); }

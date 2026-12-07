@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="invoices.css">
+<link rel="stylesheet" href="invoice-view.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+</script>
+
+<!-- Toolbar - hidden automatically when printing / saving as PDF, via @media print in invoice-view.css -->
+<div class="inv-toolbar no-print">
+  <a href="invoices.html" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Invoices</a>
+  <div class="inv-toolbar-right">
+    <span class="inv-toolbar-hint">In the print dialog, choose <strong>"Save as PDF"</strong> as the destination to download it.</span>
+    <button class="btn-primary" id="printBtn"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
+  </div>
+</div>
+
+<div class="inv-page-wrap">
+  <div class="inv-paper" id="invoicePaper">
+    <p class="inv-loading" id="invoiceLoading"><i class="fa-solid fa-spinner fa-spin"></i> Loading invoice…</p>
+  </div>
+</div>
+
+<script src="invoice-view.js"></script>
+</body>
+</html>

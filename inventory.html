@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="inventory.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href="login.html";
+
+}
+</script>
+
+
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item active">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+      
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Inventory</h2>
+          <p>Track stock levels, adjustments, and movements across all locations.</p>
+        </div>
+        <div class="page-head-actions">
+         
+          <button class="btn-primary" id="addStockBtn">
+            <i class="fa-solid fa-plus"></i> Add Stock Entry
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid product-stats">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-warehouse"></i></div>
+          <p class="stat-label">Total Stock Value</p>
+          <h3 class="stat-value" id="statStockValue">₹0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <p class="stat-label">Total Units in Stock</p>
+          <h3 class="stat-value" id="statTotalUnits">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <p class="stat-label">Low Stock Alerts</p>
+          <h3 class="stat-value" id="statLowStockCount">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-red"><i class="fa-solid fa-circle-xmark"></i></div>
+          <p class="stat-label">Out of Stock Items</p>
+          <h3 class="stat-value" id="statOutOfStockCount">0</h3>
+        </div>
+      </section>
+
+      <!-- Filters bar -->
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="inventorySearchInput" placeholder="Search by product name or SKU...">
+        </div>
+
+        <select class="pill-select" id="warehouseFilter">
+          <option value="all">All Warehouses</option>
+          <option value="Main Warehouse">Main Warehouse</option>
+          <option value="Store A">Store A</option>
+          <option value="Store B">Store B</option>
+          <option value="Online Fulfillment">Online Fulfillment</option>
+        </select>
+
+        <select class="pill-select" id="inventoryStatusFilter">
+          <option value="all">All Status</option>
+          <option value="in-stock">In Stock</option>
+          <option value="low-stock">Low Stock</option>
+          <option value="out-of-stock">Out of Stock</option>
+        </select>
+
+        <select class="pill-select" id="inventorySortFilter">
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="qty-asc">Quantity (Low–High)</option>
+          <option value="qty-desc">Quantity (High–Low)</option>
+          <option value="updated-desc">Recently Updated</option>
+        </select>
+      </div>
+
+      <!-- Bulk actions bar -->
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <span id="bulkCount">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-secondary" id="bulkExportBtn"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn-danger-outline" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Remove</button>
+        </div>
+      </div>
+
+      <!-- Inventory table -->
+      <div class="card table-card" id="inventoryListView">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Product</th>
+                <th>Warehouse</th>
+                <th>On Hand</th>
+                <th>Reserved</th>
+                <th>Available</th>
+                <th>Reorder Level</th>
+                <th>Status</th>
+                <th>Last Updated</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              <!-- rows injected by inventory.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 records</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="5">5 / page</option>
+            <option value="10" selected>10 / page</option>
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== ADD STOCK ENTRY MODAL ===== -->
+<div class="modal-overlay" id="stockModalOverlay">
+  <div class="modal" id="stockModal">
+    <div class="modal-head">
+      <h3 id="stockModalTitle">Add Stock Entry</h3>
+      <button class="modal-close" id="stockModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="stockForm">
+        <input type="hidden" id="stockRecordId">
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="stockProductSelect">Product <span class="req">*</span></label>
+            <select id="stockProductSelect" required>
+              <option value="">Select a product...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="stockWarehouse">Warehouse / Location <span class="req">*</span></label>
+            <select id="stockWarehouse" required>
+              <option value="Main Warehouse">Main Warehouse</option>
+              <option value="Store A">Store A</option>
+              <option value="Store B">Store B</option>
+              <option value="Online Fulfillment">Online Fulfillment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stockUnitCost">Unit Cost (₹)</label>
+            <input type="number" id="stockUnitCost" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="stockUnit">Unit</label>
+            <select id="stockUnit">
+              <option value="pcs">pcs</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="l">l</option>
+              <option value="ml">ml</option>
+              <option value="pack">pack</option>
+              <option value="box">box</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="stockOnHand">Quantity On Hand <span class="req">*</span></label>
+            <input type="number" id="stockOnHand" min="0" step="1" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label for="stockReserved">Reserved Quantity</label>
+            <input type="number" id="stockReserved" min="0" step="1" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label for="stockReorderLevel">Reorder Level</label>
+            <input type="number" id="stockReorderLevel" min="0" step="1" placeholder="e.g. 10">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="stockNotes">Notes</label>
+            <textarea id="stockNotes" rows="2" placeholder="Optional notes about this stock entry..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="stockCancelBtn">Cancel</button>
+      <button class="btn-primary" id="stockSaveBtn">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADJUST STOCK MODAL ===== -->
+<div class="modal-overlay" id="adjustModalOverlay">
+  <div class="modal modal-sm" id="adjustModal">
+    <div class="modal-head">
+      <h3>Adjust Stock</h3>
+      <button class="modal-close" id="adjustModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <p class="adjust-product-label" id="adjustProductLabel">Product name</p>
+
+      <form id="adjustForm">
+        <input type="hidden" id="adjustRecordId">
+
+        <div class="form-group adjust-type-group">
+          <label>Adjustment Type</label>
+          <div class="segmented" id="adjustTypeSegmented">
+            <button type="button" class="segmented-btn active" data-type="in">Stock In</button>
+            <button type="button" class="segmented-btn" data-type="out">Stock Out</button>
+            <button type="button" class="segmented-btn" data-type="set">Set Exact</button>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="adjustQuantity">Quantity <span class="req">*</span></label>
+            <input type="number" id="adjustQuantity" min="0" step="1" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label for="adjustReason">Reason</label>
+            <select id="adjustReason">
+              <option value="Purchase">Purchase received</option>
+              <option value="Sale">Sale / Order fulfilled</option>
+              <option value="Return">Customer return</option>
+              <option value="Damage">Damaged / Expired</option>
+              <option value="Correction">Stock count correction</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="adjustNotes">Notes</label>
+            <textarea id="adjustNotes" rows="2" placeholder="Optional notes..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="adjustCancelBtn">Cancel</button>
+      <button class="btn-primary" id="adjustSaveBtn">Apply Adjustment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRANSFER STOCK MODAL ===== -->
+<div class="modal-overlay" id="transferModalOverlay">
+  <div class="modal modal-sm" id="transferModal">
+    <div class="modal-head">
+      <h3>Transfer Stock</h3>
+      <button class="modal-close" id="transferModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="transferForm">
+        <div class="form-group">
+          <label for="transferProduct">Product <span class="req">*</span></label>
+          <select id="transferProduct">
+            <option value="">Select a product...</option>
+          </select>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="transferFrom">From Warehouse <span class="req">*</span></label>
+            <select id="transferFrom">
+              <option value="Main Warehouse">Main Warehouse</option>
+              <option value="Store A">Store A</option>
+              <option value="Store B">Store B</option>
+              <option value="Online Fulfillment">Online Fulfillment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="transferTo">To Warehouse <span class="req">*</span></label>
+            <select id="transferTo">
+              <option value="Store A">Store A</option>
+              <option value="Main Warehouse">Main Warehouse</option>
+              <option value="Store B">Store B</option>
+              <option value="Online Fulfillment">Online Fulfillment</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="transferQuantity">Quantity to Transfer <span class="req">*</span></label>
+          <input type="number" id="transferQuantity" min="1" step="1" placeholder="0">
+        </div>
+
+        <div class="form-group">
+          <label for="transferNotes">Notes</label>
+          <textarea id="transferNotes" rows="2" placeholder="Optional notes..."></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="transferCancelBtn">Cancel</button>
+      <button class="btn-primary" id="transferSaveBtn">Transfer Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MOVEMENT HISTORY MODAL ===== -->
+<div class="modal-overlay" id="historyModalOverlay">
+  <div class="modal" id="historyModal">
+    <div class="modal-head">
+      <h3 id="historyModalTitle">Stock Movement History</h3>
+      <button class="modal-close" id="historyModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <div class="table-wrap">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Change</th>
+              <th>Reason</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr class="table-empty"><td colspan="5">No movement history yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="historyCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Remove this inventory record?</h3>
+      <p id="deleteConfirmText">This action can't be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="inventory.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

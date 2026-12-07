@@ -1,0 +1,69 @@
+/* analytics.css — styles specific to the Analytics page.
+   Builds on styles.css, products.css, purchases.css, and customers.css
+   (stat cards, grid-3/span-2, chart-wrap, donut-wrap, legend, view-all) */
+
+/* ---- KPI grid (6 cards) ---- */
+.analytics-kpi-grid{
+  grid-template-columns: repeat(6, 1fr);
+}
+@media (max-width: 1200px){
+  .analytics-kpi-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px){
+  .analytics-kpi-grid{ grid-template-columns: 1fr 1fr; }
+}
+
+.analytics-compare-note{
+  font-size:12.5px;
+  color:var(--text-faint);
+  margin:-8px 0 16px;
+}
+
+.analytics-legend-hint{
+  font-size:12px;
+  color:var(--text-faint);
+}
+
+/* ---- KPI delta down state (styles.css only ships .stat-delta.up/.muted) ---- */
+.stat-delta.down{ color:var(--red); }
+
+/* ---- leaderboard (ranked list) — mirrors .low-stock-list with a rank badge ---- */
+.leaderboard-list{ display:flex; flex-direction:column; gap:14px; }
+.leaderboard-list li{ display:flex; align-items:center; gap:11px; }
+
+.lb-rank{
+  width:24px; height:24px;
+  border-radius:7px;
+  background:#f2f4f6;
+  color:var(--text-sub);
+  font-size:11.5px;
+  font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.leaderboard-list li:nth-child(1) .lb-rank{ background:#fff7e0; color:#b45309; }
+.leaderboard-list li:nth-child(2) .lb-rank{ background:#eef0f2; color:#4b5563; }
+.leaderboard-list li:nth-child(3) .lb-rank{ background:#fbe9df; color:#c2410c; }
+
+.lb-thumb{
+  width:36px; height:36px;
+  background:#f2f4f6;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:13px;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.lb-thumb img{ width:100%; height:100%; object-fit:cover; }
+
+.lb-info{ display:flex; flex-direction:column; flex:1; min-width:0; }
+.lb-info strong{ font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-info span{ font-size:11.5px; color:var(--text-sub); }
+
+.lb-value{ display:flex; flex-direction:column; align-items:flex-end; flex-shrink:0; }
+.lb-value strong{ font-size:13px; font-weight:700; }
+.lb-value small{ font-size:11px; font-weight:600; }
+.lb-value small.up{ color:#16a34a; }
+.lb-value small.down{ color:var(--red); }
+.lb-value small.muted{ color:var(--text-faint); font-weight:500; }

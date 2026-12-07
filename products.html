@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href="login.html";
+
+}
+</script>
+
+
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item active">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+      
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Products</h2>
+          <p>Manage your product catalog, pricing, and stock levels.</p>
+        </div>
+        <button class="btn-primary" id="addProductBtn">
+          <i class="fa-solid fa-plus"></i> Add Product
+        </button>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid product-stats">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-box"></i></div>
+          <p class="stat-label">Total Products</p>
+          <h3 class="stat-value" id="statTotalProducts">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+          <p class="stat-label">In Stock</p>
+          <h3 class="stat-value" id="statInStock">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <p class="stat-label">Low Stock</p>
+          <h3 class="stat-value" id="statLowStock">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-red"><i class="fa-solid fa-circle-xmark"></i></div>
+          <p class="stat-label">Out of Stock</p>
+          <h3 class="stat-value" id="statOutOfStock">0</h3>
+        </div>
+      </section>
+
+      <!-- Filters bar -->
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="productSearchInput" placeholder="Search by product name or SKU...">
+        </div>
+
+        <select class="pill-select" id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Grocery">Grocery</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home & Kitchen">Home &amp; Kitchen</option>
+          <option value="Others">Others</option>
+        </select>
+
+        <select class="pill-select" id="statusFilter">
+          <option value="all">All Status</option>
+          <option value="in-stock">In Stock</option>
+          <option value="low-stock">Low Stock</option>
+          <option value="out-of-stock">Out of Stock</option>
+        </select>
+
+        <select class="pill-select" id="sortFilter">
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="price-asc">Price (Low–High)</option>
+          <option value="price-desc">Price (High–Low)</option>
+          <option value="stock-asc">Stock (Low–High)</option>
+          <option value="stock-desc">Stock (High–Low)</option>
+        </select>
+
+        <div class="view-toggle" id="productViewToggle">
+          <button class="view-toggle-btn active" data-view="list" title="List view"><i class="fa-solid fa-list"></i></button>
+          <button class="view-toggle-btn" data-view="grid" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+        </div>
+      </div>
+
+      <!-- Bulk actions bar (shown when rows selected) -->
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <span id="bulkCount">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-secondary" id="bulkExportBtn"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn-danger-outline" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+
+      <!-- List (table) view -->
+      <div class="card table-card" id="productsListView">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <!-- rows injected by products.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Grid (card) view -->
+      <div class="products-grid" id="productsGridView" hidden>
+        <!-- cards injected by products.js -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 products</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="5">5 / page</option>
+            <option value="10" selected>10 / page</option>
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== ADD / EDIT PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="productModalOverlay">
+  <div class="modal" id="productModal">
+    <div class="modal-head">
+      <h3 id="productModalTitle">Add New Product</h3>
+      <button class="modal-close" id="productModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="productForm">
+        <input type="hidden" id="productId">
+
+        <div class="form-row">
+          <div class="form-group image-upload-group">
+            <label>Product Image</label>
+            <label class="image-upload" for="productImageInput">
+              <img id="imagePreview" src="" alt="" hidden>
+              <span id="imageUploadPlaceholder"><i class="fa-solid fa-camera"></i> Upload</span>
+            </label>
+            <input type="file" id="productImageInput" accept="image/*" hidden>
+          </div>
+
+          <div class="form-fields-grid">
+            <div class="form-group">
+              <label for="productName">Product Name <span class="req">*</span></label>
+              <input type="text" id="productName" placeholder="e.g. Wireless Headphones" required>
+            </div>
+            <div class="form-group">
+              <label for="productSku">SKU <span class="req">*</span></label>
+              <input type="text" id="productSku" placeholder="e.g. WH-2001" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="productCategory">Category <span class="req">*</span></label>
+            <select id="productCategory" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home & Kitchen">Home &amp; Kitchen</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="productSupplier">Supplier</label>
+            <input type="text" id="productSupplier" placeholder="e.g. Boat Lifestyle">
+          </div>
+          <div class="form-group">
+            <label for="productUnit">Unit</label>
+            <select id="productUnit">
+              <option value="pcs">pcs</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="l">l</option>
+              <option value="ml">ml</option>
+              <option value="pack">pack</option>
+              <option value="box">box</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="productPrice">Selling Price (₹) <span class="req">*</span></label>
+            <input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label for="productCost">Cost Price (₹)</label>
+            <input type="number" id="productCost" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label for="productStock">Stock Quantity <span class="req">*</span></label>
+            <input type="number" id="productStock" min="0" step="1" placeholder="0" required>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="productLowStockThreshold">Low Stock Threshold</label>
+            <input type="number" id="productLowStockThreshold" min="0" step="1" placeholder="e.g. 10">
+          </div>
+          <div class="form-group">
+            <label for="productStatus">Status</label>
+            <select id="productStatus">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="productBarcode">Barcode / HSN</label>
+            <input type="text" id="productBarcode" placeholder="Optional">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="productDescription">Description</label>
+            <textarea id="productDescription" rows="3" placeholder="Short description of the product..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="productCancelBtn">Cancel</button>
+      <button class="btn-primary" id="productSaveBtn">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Delete this product?</h3>
+      <p id="deleteConfirmText">This action can't be undone. The product will be permanently removed from your catalog.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

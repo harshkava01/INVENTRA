@@ -1,0 +1,392 @@
+/* =====================================================
+   login.css
+   One stylesheet covering all auth views: Login,
+   Create Account and Forgot Password (login.html).
+   ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0E2A26,#123832);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    padding:30px 15px;
+}
+
+/* ================= Animated Background ================= */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:650px;
+    height:650px;
+    border-radius:50%;
+    background:rgba(20,184,166,.08);
+    top:-250px;
+    left:-180px;
+    animation:moveCircle1 8s infinite alternate ease-in-out;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+    bottom:-180px;
+    right:-150px;
+    animation:moveCircle2 8s infinite alternate ease-in-out;
+}
+
+@keyframes moveCircle1{
+    from{ transform:translate(0,0); }
+    to{ transform:translate(90px,80px); }
+}
+
+@keyframes moveCircle2{
+    from{ transform:translate(0,0); }
+    to{ transform:translate(-80px,-60px); }
+}
+
+/* ================= Container / View switching ================= */
+
+.login-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    position:relative;
+    z-index:10;
+}
+
+/* Every auth view (login / signup / forgot) shares this box style.
+   Only the view with the "active" class is shown - login.js toggles
+   this class to switch screens without reloading the page. */
+.auth-view{
+    display:none;
+}
+
+.auth-view.active{
+    display:block;
+}
+
+/* ================= Auth Box ================= */
+
+.login-box{
+    width:380px;
+    max-width:100%;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+    from{ opacity:0; transform:translateY(40px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* ================= Logo ================= */
+
+.logo{
+    width:140px;
+    height:140px;
+    margin:auto;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:floatLogo 2s ease-in-out infinite;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+@keyframes floatLogo{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+    100%{ transform:translateY(0); }
+}
+
+/* ================= Text ================= */
+
+h2{
+    margin-bottom:5px;
+    color:#123832;
+}
+
+p.subtitle{
+    color:gray;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+/* ================= Input ================= */
+
+.input-group{
+    display:flex;
+    align-items:center;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:12px;
+    margin-bottom:18px;
+    background:#fff;
+    transition:.3s;
+    text-align:left;
+}
+
+.input-group:focus-within{
+    border-color:#14B8A6;
+    box-shadow:0 0 15px rgba(20,184,166,.25);
+    transform:scale(1.02);
+}
+
+.input-group i{
+    margin-right:10px;
+    color:#666;
+    width:16px;
+    text-align:center;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+    font-family:inherit;
+    color:#222;
+}
+
+.toggle-eye{
+    cursor:pointer;
+    color:#999 !important;
+    margin-right:0 !important;
+    margin-left:10px;
+}
+
+.toggle-eye:hover{
+    color:#14B8A6 !important;
+}
+
+#signupRole{
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+/* ================= Button ================= */
+
+button.primary-btn{
+    width:100%;
+    padding:13px;
+    background:#14B8A6;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.35s;
+    font-weight:600;
+}
+
+button.primary-btn:hover{
+    background:#0F9D8D;
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(20,184,166,.35);
+}
+
+button.primary-btn:active{
+    transform:scale(.98);
+}
+
+/* ================= Links / Helper rows ================= */
+
+.form-links{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:-6px 0 18px;
+    font-size:13px;
+}
+
+.remember-label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#555;
+}
+
+.remember-label input{
+    width:auto;
+}
+
+.form-links a{
+    color:#14B8A6;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.form-links a:hover{
+    text-decoration:underline;
+}
+
+.bottom-text{
+    margin-top:22px;
+    font-size:14px;
+    color:#555;
+}
+
+.bottom-text a{
+    color:#14B8A6;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.bottom-text a:hover{
+    text-decoration:underline;
+}
+
+/* ================= Divider ================= */
+
+.divider{
+    display:flex;
+    align-items:center;
+    text-align:center;
+    color:#999;
+    font-size:13px;
+    margin:20px 0;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    border-bottom:1px solid #e2e2e2;
+}
+
+.divider span{
+    padding:0 12px;
+}
+
+/* ================= Google Button ================= */
+
+.google-btn-container{
+    display:flex;
+    justify-content:center;
+}
+
+.google-btn{
+    width:100%;
+    padding:12px;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:500;
+    color:#333;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:.3s;
+}
+
+/* Show the demo fallback button only while the real Google
+   button container is still empty (i.e. no Client ID configured
+   yet, so Google never rendered its own button inside it). */
+.google-btn-container:empty + .google-btn{
+    display:flex;
+}
+
+.google-btn:hover{
+    background:#f7f7f7;
+    border-color:#ccc;
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(0,0,0,.08);
+}
+
+.google-btn img{
+    width:18px;
+    height:18px;
+}
+
+/* ================= Alerts / inline messages ================= */
+
+.form-message{
+    font-size:13px;
+    text-align:left;
+    margin:-8px 0 16px;
+    padding:10px 12px;
+    border-radius:8px;
+    display:none;
+}
+
+.form-message.show{
+    display:block;
+}
+
+.form-message.error{
+    background:#FDECEC;
+    color:#C0392B;
+}
+
+.form-message.success{
+    background:#E9F9F3;
+    color:#0E7B5B;
+}
+
+/* ================= Step indicator (forgot password) ================= */
+
+.step-indicator{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:22px;
+}
+
+.step-indicator span{
+    width:32px;
+    height:5px;
+    border-radius:3px;
+    background:#e2e2e2;
+    transition:.3s;
+}
+
+.step-indicator span.active{
+    background:#14B8A6;
+}
+
+.step{
+    display:none;
+}
+
+.step.active{
+    display:block;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:450px){
+    .login-box{
+        width:100%;
+        padding:30px 25px;
+    }
+}

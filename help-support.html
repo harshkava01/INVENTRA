@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Help &amp; Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="help-support.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+     
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item active">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Help &amp; Support</h2>
+          <p>Find answers, browse resources, or get in touch with our team.</p>
+        </div>
+      </div>
+
+      <!-- Quick resource cards -->
+      <section class="help-resource-grid">
+        <a href="#" class="help-resource-card">
+          <div class="help-resource-icon icon-blue"><i class="fa-solid fa-book"></i></div>
+          <div>
+            <strong>Documentation</strong>
+            <span>Guides and how-tos for every module</span>
+          </div>
+        </a>
+        <a href="#" class="help-resource-card">
+          <div class="help-resource-icon icon-purple"><i class="fa-solid fa-circle-play"></i></div>
+          <div>
+            <strong>Video Tutorials</strong>
+            <span>Watch step-by-step walkthroughs</span>
+          </div>
+        </a>
+        <a href="#" class="help-resource-card">
+          <div class="help-resource-icon icon-orange"><i class="fa-solid fa-comments"></i></div>
+          <div>
+            <strong>Community Forum</strong>
+            <span>Ask questions, share tips</span>
+          </div>
+        </a>
+        <a href="#" class="help-resource-card">
+          <div class="help-resource-icon icon-green"><i class="fa-solid fa-server"></i></div>
+          <div>
+            <strong>System Status</strong>
+            <span id="systemStatusText">All systems operational</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- FAQ + Contact -->
+      <section class="grid-3">
+        <div class="card span-2">
+          <div class="card-head">
+            <h3>Frequently Asked Questions</h3>
+          </div>
+
+          <div class="filter-search faq-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="faqSearchInput" placeholder="Search FAQs...">
+          </div>
+
+          <div class="faq-category-chips" id="faqCategoryChips">
+            <button class="faq-chip active" data-category="all">All</button>
+            <button class="faq-chip" data-category="Getting Started">Getting Started</button>
+            <button class="faq-chip" data-category="Products &amp; Inventory">Products &amp; Inventory</button>
+            <button class="faq-chip" data-category="Orders &amp; Sales">Orders &amp; Sales</button>
+            <button class="faq-chip" data-category="Employees &amp; Roles">Employees &amp; Roles</button>
+            <button class="faq-chip" data-category="Account &amp; Security">Account &amp; Security</button>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <!-- injected by help-support.js -->
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Still need help?</h3>
+          </div>
+
+          <div class="contact-option">
+            <div class="contact-option-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <strong>Email Support</strong>
+              <span>support@inventra.com</span>
+            </div>
+          </div>
+          <div class="contact-option">
+            <div class="contact-option-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <strong>Phone Support</strong>
+              <span>+91 84549 84548</span>
+                <span>Mon–Sat, 9 AM – 7 PM IST</span>
+            </div>
+          </div>
+         
+
+          <button class="btn-primary help-full-width-btn" id="openTicketModalBtn">
+            <i class="fa-solid fa-life-ring"></i> Submit a Ticket
+          </button>
+        </div>
+      </section>
+
+      <!-- Support tickets -->
+      <div class="page-head help-tickets-head">
+        <div>
+          <h3>My Support Tickets</h3>
+          <p>Track the status of tickets you've raised with our team.</p>
+        </div>
+        <button class="btn-primary" id="newTicketBtn">
+          <i class="fa-solid fa-plus"></i> New Ticket
+        </button>
+      </div>
+
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="ticketSearchInput" placeholder="Search by subject or ticket ID...">
+        </div>
+
+        <select class="pill-select" id="ticketStatusFilter">
+          <option value="all">All Status</option>
+          <option value="open">Open</option>
+          <option value="in-progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+
+        <select class="pill-select" id="ticketSortFilter">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody">
+              <!-- rows injected by help-support.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== NEW TICKET MODAL ===== -->
+<div class="modal-overlay" id="ticketModalOverlay">
+  <div class="modal modal-lg" id="ticketModal">
+    <div class="modal-head">
+      <h3>Submit a Support Ticket</h3>
+      <button class="modal-close" id="ticketModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="ticketForm">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="ticketSubject">Subject <span class="req">*</span></label>
+            <input type="text" id="ticketSubject" placeholder="Briefly describe the issue" required>
+          </div>
+          <div class="form-group">
+            <label for="ticketCategory">Category</label>
+            <select id="ticketCategory">
+              <option value="General">General</option>
+              <option value="Billing">Billing</option>
+              <option value="Technical Issue">Technical Issue</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Account & Security">Account &amp; Security</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="ticketPriority">Priority</label>
+            <select id="ticketPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ticketAttachment">Attachment</label>
+            <input type="file" id="ticketAttachment">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="ticketMessage">Message <span class="req">*</span></label>
+            <textarea id="ticketMessage" rows="5" placeholder="Describe your issue in detail..." required></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="ticketCancelBtn">Cancel</button>
+      <button class="btn-primary" id="ticketSubmitBtn">Submit Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIEW TICKET MODAL ===== -->
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal modal-lg" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewModalTitle">Ticket Details</h3>
+      <button class="modal-close" id="viewModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body" id="viewModalBody">
+      <!-- injected by help-support.js -->
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="viewCloseBtn">Close</button>
+      <button class="btn-primary" id="markResolvedBtn"><i class="fa-solid fa-check"></i> Mark Resolved</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Delete this ticket?</h3>
+      <p id="deleteConfirmText">This action can't be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="help-support.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

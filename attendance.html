@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Staff Attendance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="attendance.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+     
+     
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+    
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item active">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Staff Attendance</h2>
+          <p>Track daily check-ins, check-outs, and attendance status for every employee.</p>
+        </div>
+        <button class="btn-primary" id="addAttendanceBtn">
+          <i class="fa-solid fa-plus"></i> Mark Attendance
+        </button>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid product-stats">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+          <p class="stat-label">Total Records</p>
+          <h3 class="stat-value" id="statTotalRecords">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-user-check"></i></div>
+          <p class="stat-label">Present Today</p>
+          <h3 class="stat-value" id="statPresentToday">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-orange"><i class="fa-solid fa-user-clock"></i></div>
+          <p class="stat-label">Late Today</p>
+          <h3 class="stat-value" id="statLateToday">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-purple"><i class="fa-solid fa-user-xmark"></i></div>
+          <p class="stat-label">Absent Today</p>
+          <h3 class="stat-value" id="statAbsentToday">0</h3>
+        </div>
+      </section>
+
+      <!-- Filters bar -->
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="attendanceSearchInput" placeholder="Search by employee name or code...">
+        </div>
+
+        <input type="date" class="pill-select" id="attendanceDateFilter">
+
+        <select class="pill-select" id="attendanceStatusFilter">
+          <option value="all">All Status</option>
+          <option value="Present">Present</option>
+          <option value="Late">Late</option>
+          <option value="Half Day">Half Day</option>
+          <option value="Absent">Absent</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+
+        <select class="pill-select" id="attendanceSortFilter">
+          <option value="date-desc">Date (Newest)</option>
+          <option value="date-asc">Date (Oldest)</option>
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+        </select>
+
+        <div class="view-toggle" id="attendanceViewToggle">
+          <button class="view-toggle-btn active" data-view="list" title="List view"><i class="fa-solid fa-list"></i></button>
+          <button class="view-toggle-btn" data-view="grid" title="Grid view"><i class="fa-solid fa-grip"></i></button>
+        </div>
+      </div>
+
+      <!-- Bulk actions bar -->
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <span id="bulkCount">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-danger-outline" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+
+      <!-- List (table) view -->
+      <div class="card table-card" id="attendanceListView">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Employee</th>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+              <!-- rows injected by attendance.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Grid (card) view -->
+      <div class="products-grid" id="attendanceGridView" hidden></div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 records</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="5">5 / page</option>
+            <option value="10" selected>10 / page</option>
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== ADD / EDIT ATTENDANCE MODAL ===== -->
+<div class="modal-overlay" id="attendanceModalOverlay">
+  <div class="modal modal-lg" id="attendanceModal">
+    <div class="modal-head">
+      <h3 id="attendanceModalTitle">Mark Attendance</h3>
+      <button class="modal-close" id="attendanceModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="attendanceForm">
+        <input type="hidden" id="attendanceId">
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="attendanceEmployee">Employee <span class="req">*</span></label>
+            <select id="attendanceEmployee" required>
+              <option value="">Select employee...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="attendanceDate">Date <span class="req">*</span></label>
+            <input type="date" id="attendanceDate" required>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="attendanceCheckIn">Check In</label>
+            <div class="time-input-with-btn">
+              <input type="time" id="attendanceCheckIn" readonly placeholder="Not checked in">
+              <button type="button" class="btn-time-now" id="checkInNowBtn" title="Fill in the current device time">
+                <i class="fa-solid fa-clock"></i> Now
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="attendanceCheckOut">Check Out</label>
+            <div class="time-input-with-btn">
+              <input type="time" id="attendanceCheckOut" readonly placeholder="Not checked out">
+              <button type="button" class="btn-time-now" id="checkOutNowBtn" title="Fill in the current device time">
+                <i class="fa-solid fa-clock"></i> Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="attendanceStatus">Status <span class="auto-status-hint" id="autoStatusHint"></span></label>
+            <select id="attendanceStatus">
+              <option value="Present">Present</option>
+              <option value="Late">Late</option>
+              <option value="Half Day">Half Day</option>
+              <option value="Absent">Absent</option>
+              <option value="On Leave">On Leave</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="attendanceNotes">Notes</label>
+            <input type="text" id="attendanceNotes" placeholder="Optional remark">
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="attendanceCancelBtn">Cancel</button>
+      <button class="btn-primary" id="attendanceSaveBtn">Save Attendance</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIEW ATTENDANCE MODAL ===== -->
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal modal-lg" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewModalTitle">Attendance Details</h3>
+      <button class="modal-close" id="viewModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body" id="viewModalBody">
+      <!-- injected by attendance.js -->
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="viewCloseBtn">Close</button>
+      <button class="btn-primary" id="viewEditBtn"><i class="fa-solid fa-pen"></i> Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Delete this record?</h3>
+      <p id="deleteConfirmText">This action can't be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="attendance.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

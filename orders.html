@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="orders.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href="login.html";
+
+}
+</script>
+
+
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+    
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item active">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+    <a href="customers.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Customers</span>
+    </a>
+</div>
+
+<div class="nav-item">
+    <a href="invoices.html">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Invoices</span>
+    </a>
+</div>
+      
+
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Orders</h2>
+          <p>Track and manage customer sales orders from placement to delivery.</p>
+        </div>
+        <button class="btn-primary" id="addOrderBtn">
+          <i class="fa-solid fa-plus"></i> New Order
+        </button>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid product-stats">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-receipt"></i></div>
+          <p class="stat-label">Total Orders</p>
+          <h3 class="stat-value" id="statTotalOrders">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-purple"><i class="fa-solid fa-hourglass-half"></i></div>
+          <p class="stat-label">Pending Orders</p>
+          <h3 class="stat-value" id="statPendingOrders">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+          <p class="stat-label">Delivered Orders</p>
+          <h3 class="stat-value" id="statDeliveredOrders">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-orange"><i class="fa-solid fa-sack-dollar"></i></div>
+          <p class="stat-label">Total Revenue</p>
+          <h3 class="stat-value" id="statTotalRevenue">₹0</h3>
+        </div>
+      </section>
+
+      <!-- Filters bar -->
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="orderSearchInput" placeholder="Search by order number or customer...">
+        </div>
+
+        <select class="pill-select" id="orderStatusFilter">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <select class="pill-select" id="orderPaymentFilter">
+          <option value="all">All Payments</option>
+          <option value="unpaid">Unpaid</option>
+          <option value="partial">Partially Paid</option>
+          <option value="paid">Paid</option>
+          <option value="refunded">Refunded</option>
+        </select>
+
+        <select class="pill-select" id="orderSortFilter">
+          <option value="date-desc">Newest First</option>
+          <option value="date-asc">Oldest First</option>
+          <option value="amount-desc">Amount (High–Low)</option>
+          <option value="amount-asc">Amount (Low–High)</option>
+        </select>
+      </div>
+
+      <!-- Bulk actions bar -->
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <span id="bulkCount">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-secondary" id="bulkExportBtn"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn-danger-outline" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+
+      <!-- Orders table -->
+      <div class="card table-card" id="ordersListView">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Order Number</th>
+                <th>Customer</th>
+                <th>Order Date</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <!-- rows injected by orders.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 orders</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="5">5 / page</option>
+            <option value="10" selected>10 / page</option>
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== ADD / EDIT ORDER MODAL ===== -->
+<div class="modal-overlay" id="orderModalOverlay">
+  <div class="modal modal-lg" id="orderModal">
+    <div class="modal-head">
+      <h3 id="orderModalTitle">New Order</h3>
+      <button class="modal-close" id="orderModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <form id="orderForm">
+        <input type="hidden" id="orderId">
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="orderNumber">Order Number</label>
+            <input type="text" id="orderNumber" placeholder="Auto-generated" readonly>
+          </div>
+          <div class="form-group">
+  <label for="orderCustomerName">
+    Customer Name <span class="req">*</span>
+  </label>
+
+  <input
+    type="text"
+    id="orderCustomerName"
+    list="orderCustomerList"
+    placeholder="Type or select a customer"
+    autocomplete="off"
+    required>
+  <datalist id="orderCustomerList"></datalist>
+
+  <input type="hidden" id="orderCustomerId" value="">
+</div>            
+          <div class="form-group">
+            <label for="orderStatus">Status</label>
+            <select id="orderStatus">
+              <option value="pending">Pending</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="orderCustomerPhone">Customer Phone</label>
+            <input type="text" id="orderCustomerPhone" placeholder="e.g. +91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label for="orderDate">Order Date <span class="req">*</span></label>
+            <input type="date" id="orderDate" required>
+          </div>
+          <div class="form-group">
+            <label for="orderPaymentStatus">Payment Status</label>
+            <select id="orderPaymentStatus">
+              <option value="unpaid">Unpaid</option>
+              <option value="partial">Partially Paid</option>
+              <option value="paid">Paid</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="orderPaymentMethod">Payment Method</label>
+            <select id="orderPaymentMethod">
+              <option value="cod">Cash on Delivery</option>
+              <option value="card">Card</option>
+              <option value="upi">UPI</option>
+              <option value="bank">Bank Transfer</option>
+              <option value="wallet">Wallet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderChannel">Order Channel</label>
+            <select id="orderChannel">
+              <option value="in-store">In-Store</option>
+              <option value="online">Online</option>
+              <option value="phone">Phone</option>
+              <option value="marketplace">Marketplace</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderExpectedDate">Expected Delivery</label>
+            <input type="date" id="orderExpectedDate">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="orderShippingAddress">Shipping Address</label>
+            <textarea id="orderShippingAddress" rows="2" placeholder="Street, city, state, PIN code..."></textarea>
+          </div>
+        </div>
+
+        <div class="line-items-section">
+          <div class="line-items-head">
+            <label>Order Items</label>
+            <button type="button" class="btn-secondary btn-sm" id="addLineItemBtn"><i class="fa-solid fa-plus"></i> Add Item</button>
+          </div>
+          <div class="stock-summary-line" id="orderStockSummary"></div>
+
+          <div class="line-items-table-wrap">
+            <table class="line-items-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>SKU</th>
+                  <th class="col-qty">Qty</th>
+                  <th class="col-cost">Unit Price (₹)</th>
+                  <th class="col-subtotal">Subtotal</th>
+                  <th class="col-remove"></th>
+                </tr>
+              </thead>
+              <tbody id="lineItemsBody">
+                <!-- rows injected by orders.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="line-items-total">
+            <span>Grand Total</span>
+            <strong id="grandTotalDisplay">₹0</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group form-group-full">
+            <label for="orderNotes">Notes</label>
+            <textarea id="orderNotes" rows="2" placeholder="Optional notes for this order..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="orderCancelBtn">Cancel</button>
+      <button class="btn-primary" id="orderSaveBtn">Save Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIEW ORDER MODAL (read-only detail) ===== -->
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal modal-lg" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewModalTitle">Order Details</h3>
+      <button class="modal-close" id="viewModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body" id="viewModalBody">
+      <!-- injected by orders.js -->
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="viewCloseBtn">Close</button>
+      <button class="btn-primary" id="viewEditBtn"><i class="fa-solid fa-pen"></i> Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Delete this order?</h3>
+      <p id="deleteConfirmText">This action can't be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="orders.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

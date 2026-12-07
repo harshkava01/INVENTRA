@@ -1,0 +1,87 @@
+/* categories.css — styles specific to the Categories page.
+   Builds on styles.css (tokens/layout) and products.css (buttons, filters, table, modal, pagination) */
+
+/* ---- category name cell with subcategory indent ---- */
+.category-cell{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.category-cell.is-sub{ padding-left:28px; position:relative; }
+.category-cell.is-sub::before{
+  content:'';
+  position:absolute;
+  left:8px;
+  top:50%;
+  width:12px;
+  height:1px;
+  background:var(--border);
+}
+.category-thumb{
+  width:40px; height:40px;
+  border-radius:10px;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:14px;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.category-thumb img{ width:100%; height:100%; object-fit:cover; }
+.category-cell-info{ display:flex; flex-direction:column; min-width:0; }
+.category-cell-info strong{
+  font-size:13px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:220px;
+}
+.category-cell-info span{ font-size:11.5px; color:var(--text-sub); }
+
+.parent-tag{
+  font-size:11.5px;
+  color:var(--text-sub);
+}
+.parent-tag.none{ color:var(--text-faint); font-style:italic; }
+
+.product-count-pill{
+  font-size:12px;
+  font-weight:600;
+  background:#f2f4f6;
+  color:var(--text-main);
+  padding:4px 10px;
+  border-radius:20px;
+  display:inline-block;
+}
+
+/* ---- category grid cards ---- */
+.category-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding:16px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.category-card-top{
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.category-card-thumb{
+  width:52px; height:52px;
+  border-radius:12px;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:19px;
+  overflow:hidden;
+}
+.category-card-thumb img{ width:100%; height:100%; object-fit:cover; }
+.category-card-name{ font-size:14px; font-weight:700; }
+.category-card-parent{ font-size:11.5px; color:var(--text-sub); }
+.category-card-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+.category-card-actions{ display:flex; gap:6px; }

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRetail Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Identity Services (Sign in with Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- =====================================================
+         VIEW 1: LOGIN
+         ===================================================== -->
+    <div class="login-box auth-view active" id="loginView">
+
+        <div class="logo">
+            <img src="logo.png" alt="Inventra Logo">
+        </div>
+
+        <h2>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h2>
+        <p class="subtitle">Powering Smarter Inventory</p>
+
+        <div id="loginMessage" class="form-message"></div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+                <i class="fa-solid fa-eye toggle-eye" id="togglePassword"></i>
+            </div>
+
+            <div class="form-links">
+                <label class="remember-label">
+                    <input type="checkbox" id="rememberMe">
+                    Remember me
+                </label>
+                <a href="#" data-goto="forgotView">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Login as Admin
+            </button>
+
+        </form>
+
+        <div class="divider"><span>OR</span></div>
+
+        <!-- Real Google Sign-In button renders here once you add your
+             Google Client ID (see GOOGLE_CLIENT_ID in login.js). -->
+        <div id="googleBtnContainer" class="google-btn-container"></div>
+
+        <!-- Fallback button shown if no Google Client ID has been configured yet -->
+        <button type="button" class="google-btn" id="googleFallbackBtn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            Continue with Google
+        </button>
+
+        <p class="bottom-text">
+            Don't have an account? <a href="#" data-goto="signupView">Create Account</a>
+        </p>
+
+    </div>
+
+    <!-- =====================================================
+         VIEW 2: CREATE ACCOUNT
+         ===================================================== -->
+    <div class="login-box auth-view" id="signupView">
+
+        <div class="logo">
+            <img src="logo.png" alt="Inventra Logo">
+        </div>
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Join SmartRetail Inventory Management System</p>
+
+        <div id="signupMessage" class="form-message"></div>
+
+        <form id="signupForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="fullName" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="signupPassword" placeholder="Password" required minlength="6">
+                <i class="fa-solid fa-eye toggle-eye" id="toggleSignupPassword"></i>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required minlength="6">
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account? <a href="#" data-goto="loginView">Back to Login</a>
+        </p>
+
+    </div>
+
+    <!-- =====================================================
+         VIEW 3: FORGOT PASSWORD
+         ===================================================== -->
+    <div class="login-box auth-view" id="forgotView">
+
+        <div class="logo">
+            <img src="logo.png" alt="Inventra Logo">
+        </div>
+
+        <h2>Reset Password</h2>
+        <p class="subtitle" id="forgotSubtitle">
+            Enter your account email to reset your password
+        </p>
+
+        <div class="step-indicator">
+            <span class="active" id="stepDot1"></span>
+            <span id="stepDot2"></span>
+        </div>
+
+        <div id="forgotMessage" class="form-message"></div>
+
+        <!-- STEP 1: verify email -->
+        <form id="emailStep" class="step active">
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="resetEmail" placeholder="Registered email" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Verify Email
+            </button>
+
+        </form>
+
+        <!-- STEP 2: set new password -->
+        <form id="passwordStep" class="step">
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="newPassword" placeholder="New Password" required minlength="6">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="confirmNewPassword" placeholder="Confirm New Password" required minlength="6">
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Reset Password
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Remembered your password? <a href="#" data-goto="loginView">Back to Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script src="login.js"></script>
+
+</body>
+</html>

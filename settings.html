@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+      
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item active">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Settings</h2>
+          <p>Manage your business details, account, and preferences.</p>
+        </div>
+      </div>
+
+      <div class="settings-layout">
+
+        <!-- Settings side tabs -->
+        <nav class="settings-tabs" id="settingsTabs">
+          <button class="settings-tab active" data-tab="general"><i class="fa-solid fa-store"></i> General</button>
+          <button class="settings-tab" data-tab="profile"><i class="fa-solid fa-user"></i> Profile</button>
+          <button class="settings-tab" data-tab="security"><i class="fa-solid fa-shield-halved"></i> Security</button>
+          
+        </nav>
+
+        <!-- Settings panels -->
+        <div class="settings-panels">
+
+          <!-- ===== GENERAL ===== -->
+          <section class="card settings-panel active" id="panel-general">
+            <div class="card-head">
+              <h3>Business Information</h3>
+              <p class="settings-panel-desc">Basic details used across invoices, receipts, and reports.</p>
+            </div>
+
+            <form id="generalForm">
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label for="bizName">Business Name</label>
+                  <input type="text" id="bizName" placeholder="e.g. SmartRetail Pvt Ltd">
+                </div>
+                <div class="form-group">
+                  <label for="bizEmail">Business Email</label>
+                  <input type="email" id="bizEmail" placeholder="e.g. contact@smartretail.com">
+                </div>
+              </div>
+
+              <div class="form-row form-row-2">
+                <div class="form-group">
+                  <label for="bizPhone">Business Phone</label>
+                  <input type="tel" id="bizPhone" placeholder="e.g. +91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label for="bizGST">GST / Tax ID</label>
+                  <input type="text" id="bizGST" placeholder="Optional">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group-full">
+                  <label for="bizAddress">Business Address</label>
+                  <input type="text" id="bizAddress" placeholder="Street address, city, state">
+                </div>
+              </div>
+
+              <div class="form-row form-row-3">
+                <div class="form-group">
+                  <label for="bizCurrency">Currency</label>
+                  <select id="bizCurrency">
+                    <option value="INR">INR (₹) — Indian Rupee</option>
+                    <option value="USD">USD ($) — US Dollar</option>
+                    <option value="EUR">EUR (€) — Euro</option>
+                    <option value="GBP">GBP (£) — British Pound</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bizTimezone">Timezone</label>
+                  <select id="bizTimezone">
+                    <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                    <option value="Asia/Dubai">Asia/Dubai (GST)</option>
+                    <option value="Europe/London">Europe/London (GMT)</option>
+                    <option value="America/New_York">America/New York (EST)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bizDateFormat">Date Format</label>
+                  <select id="bizDateFormat">
+                    <option value="dd-mm-yyyy">DD-MM-YYYY</option>
+                    <option value="mm-dd-yyyy">MM-DD-YYYY</option>
+                    <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                  </select>
+                </div>
+              </div>
+
+            
+                 <!-- ===== GENERAL <div class="form-row">
+                <div class="form-group">
+                  <label for="lowStockThreshold">Default Low Stock Threshold</label>
+                  <input type="number" id="lowStockThreshold" min="0" step="1" placeholder="e.g. 10">
+                  <span class="field-hint">Products at or below this quantity are flagged as low stock across the app.</span>
+                </div>
+              </div>===== -->
+            </form>
+
+            <div class="settings-panel-foot">
+              <button class="btn-secondary" id="generalResetBtn">Reset</button>
+              <button type="submit" form="generalForm" class="btn-primary" id="generalSaveBtn">Save Changes</button>
+            </div>
+          </section>
+
+          <!-- ===== PROFILE ===== -->
+          <section class="card settings-panel" id="panel-profile">
+            <div class="card-head">
+              <h3>Your Profile</h3>
+              <p class="settings-panel-desc">This information is visible to other staff members.</p>
+            </div>
+
+            <form id="profileForm">
+              <div class="form-row">
+                <div class="form-group image-upload-group">
+                  <label>Photo</label>
+                  <label class="image-upload" for="profileImageInput">
+                    <img id="profileImagePreview" src="" alt="" hidden>
+                    <span id="profileImagePlaceholder"><i class="fa-solid fa-image"></i> Upload</span>
+                  </label>
+                  <input type="file" id="profileImageInput" accept="image/*" hidden>
+                </div>
+
+                <div class="form-fields-grid">
+                  <div class="form-group">
+                    <label for="profileName">Full Name</label>
+                    <input type="text" id="profileName" placeholder="e.g. Admin User">
+                  </div>
+                  <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" placeholder="e.g. admin@gmail.com">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row form-row-3">
+                <div class="form-group">
+                  <label for="profilePhone">Phone</label>
+                  <input type="tel" id="profilePhone" placeholder="e.g. +91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label for="profileRole">Role</label>
+                  <input type="text" id="profileRole" value="Admin" disabled>
+                </div>
+                <div class="form-group">
+                  <label for="profileLanguage">Language</label>
+                  <select id="profileLanguage">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="gu">Gujarati</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group form-group-full">
+                  <label for="profileBio">Bio</label>
+                  <textarea id="profileBio" rows="3" placeholder="Optional short bio..."></textarea>
+                </div>
+              </div>
+            </form>
+
+            <div class="settings-panel-foot">
+              <button class="btn-secondary" id="profileResetBtn">Reset</button>
+              <button class="btn-primary" id="profileSaveBtn">Save Changes</button>
+            </div>
+          </section>
+
+          <!-- ===== SECURITY ===== -->
+          <section class="card settings-panel" id="panel-security">
+            <div class="card-head">
+              <h3>Password</h3>
+              <p class="settings-panel-desc">Choose a strong password you don't use elsewhere.</p>
+            </div>
+
+            <form id="passwordForm">
+              <div class="form-row form-row-3">
+                <div class="form-group">
+                  <label for="currentPassword">Current Password</label>
+                  <input type="password" id="currentPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label for="newPassword">New Password</label>
+                  <input type="password" id="newPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label for="confirmPassword">Confirm New Password</label>
+                  <input type="password" id="confirmPassword" placeholder="••••••••">
+                </div>
+              </div>
+            </form>
+
+            <div class="settings-panel-foot">
+              <button class="btn-primary" id="passwordSaveBtn">Update Password</button>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="card-head">
+              <h3>Account Protection</h3>
+              <p class="settings-panel-desc">Extra layers of security for your account.</p>
+            </div>
+
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-info">
+                <strong>Two-Factor Authentication</strong>
+                <span>Require a one-time code in addition to your password.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="twoFactorToggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="settings-toggle-row">
+              <div class="settings-toggle-info">
+                <strong>Login Alerts</strong>
+                <span>Get an email whenever your account is signed into from a new device.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="loginAlertsToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </section>
+
+          
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="settings.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* invoices.css — styles specific to the Invoices page.
+   Builds on styles.css, products.css, and purchases.css (buttons, filters, table,
+   line-items builder, modal, pagination, view-grid). Reuses purchases.css's
+   .badge-draft / .badge-partial / .badge-paid / .badge-cancelled for shared statuses. */
+
+/* ---- extra status badges not already defined in purchases.css ---- */
+.badge-sent{ background:var(--blue-bg); color:var(--blue); }
+.badge-overdue{ background:var(--red-bg); color:var(--red); }
+
+/* ---- PDF row action ---- */
+.row-action-btn.pdf-btn:hover{ background:var(--red-bg); color:var(--red); }
+
+/* ---- table cells ---- */
+.invoice-number{ font-weight:700; color:var(--text-main); }
+.invoice-date{ color:var(--text-sub); font-size:12.5px; white-space:nowrap; }
+.invoice-date.overdue{ color:var(--red); font-weight:600; }
+.invoice-amount{ font-weight:700; }
+.invoice-balance{ font-weight:700; }
+.invoice-balance.zero{ color:var(--text-faint); font-weight:600; }
+
+.customer-cell-info{ display:flex; flex-direction:column; min-width:0; }
+.customer-cell-info strong{
+  font-size:13px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:200px;
+}
+.customer-cell-info span{ font-size:11.5px; color:var(--text-sub); }
+
+/* ---- invoice summary block (tax / discount / totals) in the add/edit modal ---- */
+.invoice-summary{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:14px;
+  padding:14px 16px;
+  background:#fafbfc;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.invoice-summary-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+  color:var(--text-sub);
+}
+.invoice-summary-row strong{ color:var(--text-main); font-size:14px; }
+.invoice-summary-input{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--text-main);
+}
+.invoice-summary-input input{
+  width:70px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:6px 8px;
+  font-size:12.5px;
+  font-family:inherit;
+  outline:none;
+  text-align:right;
+}
+.invoice-summary-input input:focus{
+  border-color:var(--green);
+  box-shadow: 0 0 0 3px rgba(20,184,166,.12);
+}
+.invoice-summary-total{
+  padding-top:10px;
+  border-top:1px solid var(--border);
+  font-size:15px;
+}
+.invoice-summary-total strong{ font-size:18px; color:var(--green); }
+.invoice-summary-balance strong{ font-size:15px; color:var(--red); }
+
+/* ---- view modal: billing block + summary ---- */
+.view-billing-block{
+  margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.view-billing-block label{
+  display:block;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--text-faint);
+  font-weight:600;
+  margin-bottom:6px;
+}
+.view-billing-block p{ font-size:13.5px; color:var(--text-main); line-height:1.5; }
+
+.view-invoice-summary{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:flex-end;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+.view-invoice-summary-row{
+  display:flex;
+  gap:24px;
+  font-size:13.5px;
+  color:var(--text-sub);
+  width:220px;
+  justify-content:space-between;
+}
+.view-invoice-summary-row.total{
+  font-size:16px;
+  font-weight:700;
+  color:var(--text-main);
+  padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.view-invoice-summary-row.balance{ color:var(--red); font-weight:700; }
+
+@media (max-width:640px){
+  .invoice-summary{ align-items:stretch; }
+}

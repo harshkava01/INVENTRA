@@ -1,0 +1,179 @@
+/* settings.css — styles specific to the Settings page.
+   Builds on styles.css, products.css, purchases.css, and customers.css
+   (buttons, form-row/form-group, image-upload, card) */
+
+/* ---- overall two-column layout: side tabs + panels ---- */
+.settings-layout{
+  display:grid;
+  grid-template-columns: 220px 1fr;
+  gap:20px;
+  align-items:start;
+}
+@media (max-width: 900px){
+  .settings-layout{ grid-template-columns: 1fr; }
+}
+
+/* ---- side tabs ---- */
+.settings-tabs{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding:10px;
+  box-shadow: var(--shadow);
+  position:sticky;
+  top:20px;
+}
+@media (max-width: 900px){
+  .settings-tabs{
+    flex-direction:row;
+    overflow-x:auto;
+    position:static;
+  }
+}
+.settings-tab{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:none;
+  background:transparent;
+  color:var(--text-sub);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:left;
+  white-space:nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.settings-tab i{ width:16px; font-size:13px; }
+.settings-tab:hover{ background:#f5f6f8; }
+.settings-tab.active{
+  background: var(--text-main);
+  color:#fff;
+}
+
+/* ---- panels ---- */
+.settings-panels{ min-width:0; }
+.settings-panel{ display:none; }
+.settings-panel.active{ display:block; }
+
+.settings-panel-desc{
+  font-size:12.5px;
+  color:var(--text-faint);
+  margin-top:2px;
+}
+
+.settings-panel-foot{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  padding-top:16px;
+  margin-top:6px;
+  border-top:1px solid var(--border);
+}
+
+.settings-divider{
+  height:1px;
+  background:var(--border);
+  margin:24px 0 20px;
+}
+
+.field-hint{
+  font-size:11.5px;
+  color:var(--text-faint);
+  margin-top:4px;
+  display:block;
+}
+
+/* ---- toggle rows (notifications, security) ---- */
+.settings-toggle-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.settings-toggle-row:last-of-type{ border-bottom:none; }
+.settings-toggle-info{ display:flex; flex-direction:column; gap:3px; }
+.settings-toggle-info strong{ font-size:13.5px; font-weight:600; }
+.settings-toggle-info span{ font-size:12px; color:var(--text-sub); }
+
+/* ---- toggle switch component ---- */
+.switch{
+  position:relative;
+  display:inline-block;
+  width:42px;
+  height:24px;
+  flex-shrink:0;
+}
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+.switch .slider{
+  position:absolute;
+  cursor:pointer;
+  inset:0;
+  background:#d5d9de;
+  border-radius:999px;
+  transition:.2s ease;
+}
+.switch .slider::before{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  left:3px;
+  top:3px;
+  background:#fff;
+  border-radius:50%;
+  transition:.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+}
+.switch input:checked + .slider{ background: var(--green); }
+.switch input:checked + .slider::before{ transform: translateX(18px); }
+.switch input:focus-visible + .slider{ outline: 2px solid var(--green); outline-offset:2px; }
+
+/* ---- theme / density option cards (appearance panel) ---- */
+.theme-options{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.theme-option{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--text-sub);
+}
+.theme-option input{
+  position:absolute;
+  opacity:0;
+  width:0; height:0;
+}
+.theme-swatch{
+  width:84px; height:60px;
+  border-radius:12px;
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  color:#9aa4b0;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.theme-swatch-light{ background:#fafbfc; }
+.theme-swatch-dark{ background:#1b2530; color:#fff; }
+.theme-swatch-system{ background: linear-gradient(135deg, #fafbfc 50%, #1b2530 50%); color:#5b6572; }
+.theme-swatch-density{ background:#fafbfc; }
+.theme-option input:checked + .theme-swatch{
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(34, 184, 163, 0.15);
+}
+.theme-option input:checked ~ span:last-child{ color: var(--text-main); }

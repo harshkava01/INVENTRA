@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href="login.html";
+
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+        <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+     
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search" id="globalSearchWrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearchInput" placeholder="Search for products, orders, customers..." autocomplete="off">
+        <div class="search-results" id="globalSearchResults" hidden></div>
+      </div>
+<div class="topbar-actions">
+</div>
+          </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Welcome back, Admin User! <span class="wave">👋</span></h2>
+          <p>Here's what's happening with your store today.</p>
+        </div>
+        <div class="date-range-wrap" id="dateRangeWrap">
+          <button class="date-range" id="dateRangeBtn">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="dateRangeLabel">May 18 – May 24, 2026</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <div class="date-panel" id="datePanel">
+            <div class="date-panel-presets">
+              <button class="preset-btn" data-preset="today">Today</button>
+              <button class="preset-btn" data-preset="7">Last 7 days</button>
+              <button class="preset-btn" data-preset="30">Last 30 days</button>
+              <button class="preset-btn" data-preset="month">This month</button>
+              <button class="preset-btn" data-preset="lastmonth">Last month</button>
+              <button class="preset-btn" data-preset="all">All time</button>
+            </div>
+
+            <div class="date-panel-calendars">
+              <div class="cal" id="calStart">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" data-cal="start" data-dir="-1"><i class="fa-solid fa-chevron-left"></i></button>
+                  <span class="cal-title" id="calStartTitle"></span>
+                  <button type="button" class="cal-nav" data-cal="start" data-dir="1"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cal-weekdays">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="cal-grid" id="calStartGrid"></div>
+              </div>
+
+              <div class="cal" id="calEnd">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" data-cal="end" data-dir="-1"><i class="fa-solid fa-chevron-left"></i></button>
+                  <span class="cal-title" id="calEndTitle"></span>
+                  <button type="button" class="cal-nav" data-cal="end" data-dir="1"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cal-weekdays">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div class="cal-grid" id="calEndGrid"></div>
+              </div>
+            </div>
+
+            <div class="date-panel-footer">
+              <span class="date-panel-selection" id="datePanelSelection">Select a start and end date</span>
+              <div class="date-panel-actions">
+                <button class="btn-cancel" id="dateCancelBtn">Cancel</button>
+                <button class="btn-apply" id="dateApplyBtn">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-sack-dollar"></i></div>
+          <p class="stat-label">Total Revenue</p>
+          <h3 class="stat-value" id="statTotalRevenue">₹0</h3>
+          <span class="stat-delta muted">— vs last week</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-cart-shopping"></i></div>
+          <p class="stat-label">Total Orders</p>
+          <h3 class="stat-value" id="statTotalOrders">0</h3>
+          <span class="stat-delta muted">— vs last week</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-purple"><i class="fa-solid fa-bag-shopping"></i></div>
+          <p class="stat-label">Total Products</p>
+          <h3 class="stat-value" id="statTotalProducts">0</h3>
+          <span class="stat-delta muted">— vs last week</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-orange"><i class="fa-solid fa-users"></i></div>
+          <p class="stat-label">Total Customers</p>
+          <h3 class="stat-value" id="statTotalCustomers">0</h3>
+          <span class="stat-delta muted">— vs last week</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-red"><i class="fa-solid fa-chart-line"></i></div>
+          <p class="stat-label">Total Profit</p>
+          <h3 class="stat-value" id="statTotalProfit">₹0</h3>
+          <span class="stat-delta muted">— vs last week</span>
+        </div>
+      </section>
+
+      <!-- Middle row: sales overview + category + low stock -->
+      <section class="grid-3">
+        <div class="card">
+          <div class="card-head">
+            <h3>Sales Overview</h3>
+            <div class="card-head-actions">
+              <div class="view-toggle" id="salesViewToggle">
+                <button class="view-toggle-btn active" data-view="chart" title="Chart view"><i class="fa-solid fa-chart-line"></i></button>
+                <button class="view-toggle-btn" data-view="table" title="All items data view"><i class="fa-solid fa-table-list"></i></button>
+              </div>
+              <select class="pill-select" id="salesOverviewRange">
+                <option>This Week</option>
+                <option>This Month</option>
+                <option>This Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-wrap" id="salesChartView">
+            <canvas id="salesChart"></canvas>
+          </div>
+
+          <div class="data-table-view" id="salesTableView" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Units Sold</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="salesAllItemsBody">
+                  <tr class="empty-row">
+                    <td colspan="3">No sales data yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Sales by Category</h3>
+            <div class="card-head-actions">
+              <div class="view-toggle" id="categoryViewToggle">
+                <button class="view-toggle-btn active" data-view="chart" title="Chart view"><i class="fa-solid fa-chart-pie"></i></button>
+                <button class="view-toggle-btn" data-view="table" title="All categories data view"><i class="fa-solid fa-table-list"></i></button>
+              </div>
+              <select class="pill-select" id="salesCategoryRange">
+                <option>This Week</option>
+                <option>This Month</option>
+                <option>This Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="donut-wrap" id="categoryChartView">
+            <div class="donut-chart-holder"><canvas id="categoryChart"></canvas></div>
+            <ul class="legend" id="categoryLegend">
+              <li class="empty-row-legend">No category data yet</li>
+            </ul>
+          </div>
+
+          <div class="data-table-view" id="categoryTableView" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Share</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryAllItemsBody">
+                  <tr class="empty-row">
+                    <td colspan="3">No category data yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Low Stock Products</h3>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          <ul class="low-stock-list" id="lowStockList">
+            <li class="empty-state">
+              <div class="empty-state-icon"><i class="fa-solid fa-box-open"></i></div>
+              <p>No low stock items</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Bottom row: recent orders + top selling + recent activities -->
+      <section class="grid-3">
+        <div class="card span-2">
+          <div class="card-head">
+            <h3>Recent Orders</h3>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr class="empty-row">
+                  <td colspan="5">No recent orders yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Top Selling Products</h3>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          <ul class="top-products" id="topProductsList">
+            <li class="empty-state">
+              <div class="empty-state-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+              <p>No sales data yet</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid-1">
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Activities</h3>
+          </div>
+          <ul class="activity-list" id="activityList">
+            <li class="empty-state">
+              <div class="empty-state-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <p>No recent activity yet</p>
+            </li>
+          </ul>
+          <button class="btn-view-all">View All Activities</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<script src="app.js"></script>
+<script src="profile-dropdown.js"></script>
+<script src="dashboard.js"></script>
+
+<!-- ===== LOGOUT CONFIRM MODAL (shared) ===== -->
+<div class="modal-overlay" id="logoutModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <h3>Log out of SmartRetail?</h3>
+      <p>You'll need to sign in again to access your dashboard.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="logoutCancelBtn">Cancel</button>
+      <button class="btn-danger" id="logoutConfirmBtn">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+</body>
+</html>

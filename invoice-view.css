@@ -1,0 +1,174 @@
+/* invoice-view.css — the printable/PDF invoice layout.
+   Builds on styles.css (tokens) and invoices.css (status badges). */
+
+body{
+  background: var(--bg);
+  min-height:100vh;
+}
+
+/* ---- on-screen toolbar (hidden when printing) ---- */
+.inv-toolbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 24px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.inv-toolbar a.btn-secondary{ text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.inv-toolbar-right{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.inv-toolbar-hint{ font-size:12px; color:var(--text-faint); }
+
+/* ---- the "paper" ---- */
+.inv-page-wrap{
+  display:flex;
+  justify-content:center;
+  padding:32px 16px 64px;
+}
+.inv-paper{
+  width:100%;
+  max-width:820px;
+  background:#fff;
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow);
+  padding:48px 52px;
+  min-height:600px;
+}
+.inv-loading{
+  text-align:center;
+  color:var(--text-faint);
+  padding:80px 0;
+  font-size:14px;
+}
+.inv-error{
+  text-align:center;
+  color:var(--red);
+  padding:80px 0;
+  font-size:14px;
+}
+
+/* ---- header: business info + invoice meta ---- */
+.inv-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  padding-bottom:28px;
+  border-bottom:2px solid var(--text-main);
+  margin-bottom:28px;
+}
+.inv-biz{ display:flex; gap:14px; align-items:flex-start; max-width:60%; }
+.inv-logo{ width:44px; height:44px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+.inv-biz-text h1{ font-size:19px; font-weight:800; margin-bottom:4px; }
+.inv-biz-text .inv-biz-tagline{ font-size:11px; color:var(--green); font-weight:600; margin-bottom:6px; letter-spacing:.01em; }
+.inv-biz-text p{ font-size:12px; color:var(--text-sub); line-height:1.55; }
+
+.inv-meta{ text-align:right; }
+.inv-meta h2{
+  font-size:26px;
+  letter-spacing:.06em;
+  font-weight:800;
+  color:var(--text-faint);
+  margin-bottom:6px;
+}
+.inv-meta .inv-number{ font-size:15px; font-weight:700; margin-bottom:8px; }
+.inv-meta .badge-status{ display:inline-block; margin-bottom:12px; }
+.inv-meta-table{ margin-left:auto; border-collapse:collapse; }
+.inv-meta-table td{ font-size:12px; padding:2px 0 2px 18px; text-align:right; }
+.inv-meta-table td:first-child{ color:var(--text-faint); padding-left:0; }
+
+/* ---- bill to ---- */
+.inv-parties{ margin-bottom:28px; }
+.inv-bill-to label{
+  display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--text-faint); font-weight:700; margin-bottom:6px;
+}
+.inv-customer-name{ font-size:14.5px; font-weight:700; margin-bottom:2px; }
+.inv-bill-to p{ font-size:12.5px; color:var(--text-sub); line-height:1.55; }
+
+/* ---- items table ---- */
+.inv-items-table{ width:100%; border-collapse:collapse; margin-bottom:24px; }
+.inv-items-table thead th{
+  text-align:left;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--text-faint);
+  font-weight:700;
+  padding:8px 10px;
+  border-bottom:1.5px solid var(--text-main);
+}
+.inv-items-table thead th.num{ text-align:right; }
+.inv-items-table tbody td{
+  font-size:13px;
+  padding:10px 10px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+.inv-items-table tbody td.num{ text-align:right; white-space:nowrap; }
+.inv-items-table tbody tr{ break-inside:avoid; }
+.inv-item-sku{ color:var(--text-faint); font-size:11px; }
+
+/* ---- totals ---- */
+.inv-totals{
+  width:280px;
+  margin-left:auto;
+  margin-bottom:28px;
+}
+.inv-totals-row{
+  display:flex; justify-content:space-between;
+  font-size:13px; padding:6px 0; color:var(--text-sub);
+}
+.inv-totals-row.grand{
+  border-top:1.5px solid var(--text-main);
+  margin-top:6px; padding-top:10px;
+  font-size:16px; font-weight:800; color:var(--text-main);
+}
+.inv-totals-row.balance{
+  font-weight:800;
+  color:var(--red);
+}
+.inv-totals-row.balance.zero{ color:var(--green); }
+
+/* ---- notes + footer ---- */
+.inv-notes{
+  margin-bottom:28px;
+  padding:14px 16px;
+  background:#fafbfc;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+}
+.inv-notes label{
+  display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--text-faint); font-weight:700; margin-bottom:6px;
+}
+.inv-notes p{ font-size:12.5px; color:var(--text-sub); line-height:1.55; white-space:pre-wrap; }
+
+.inv-footer{
+  text-align:center;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.inv-footer p:first-child{ font-size:13px; font-weight:700; margin-bottom:4px; }
+.inv-footer-meta{ font-size:10.5px; color:var(--text-faint); }
+
+/* ---- print / "Save as PDF" output ---- */
+@media print{
+  .no-print{ display:none !important; }
+  body{ background:#fff; }
+  .inv-page-wrap{ padding:0; }
+  .inv-paper{
+    box-shadow:none;
+    border-radius:0;
+    max-width:none;
+    width:100%;
+    padding:0;
+    min-height:0;
+  }
+  @page{ size:A4; margin:16mm; }
+}

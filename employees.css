@@ -1,0 +1,79 @@
+/* employees.css — styles specific to the Employees page.
+   Builds on styles.css, products.css, purchases.css, and customers.css
+   (buttons, filters, table, modal, pagination, view-grid, badges, cards) */
+
+/* ---- department badges ---- */
+.badge-dept{
+  font-size:11px; font-weight:700;
+  padding:5px 11px; border-radius:20px;
+  display:inline-block; white-space:nowrap;
+}
+.badge-dept-sales{ background:var(--blue-bg); color:var(--blue); }
+.badge-dept-inventory{ background:var(--purple-bg); color:var(--purple); }
+.badge-dept-warehouse{ background:var(--orange-bg); color:#b45309; }
+.badge-dept-finance{ background:#e2f8ea; color:#16a34a; }
+.badge-dept-hr{ background:#fde2ea; color:#be185d; }
+.badge-dept-it{ background:#e0f2fe; color:#0369a1; }
+.badge-dept-customer-support{ background:#fef3c7; color:#92400e; }
+.badge-dept-management{ background:#ede9fe; color:#6d28d9; }
+.badge-dept-other{ background:#eef0f2; color:var(--text-sub); }
+
+/* ---- on-leave status badge (extends badge-status from products.css) ---- */
+.badge-on-leave{ background:var(--orange-bg); color:#b45309; }
+
+.join-date{ color:var(--text-sub); font-size:12.5px; white-space:nowrap; }
+.designation-text{ font-size:12.5px; color:var(--text-main); }
+
+/* ---- employee grid (card) view — mirrors .customer-card ---- */
+.employee-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding:16px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.employee-card-top{
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.employee-card-thumb{
+  width:52px; height:52px;
+  border-radius:50%;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:19px;
+  overflow:hidden;
+}
+.employee-card-thumb img{ width:100%; height:100%; object-fit:cover; }
+.employee-card-name{ font-size:14px; font-weight:700; }
+.employee-card-role{ font-size:11.5px; color:var(--text-sub); }
+.employee-card-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+.employee-card-actions{ display:flex; gap:6px; }
+
+/* ---- password fields (Add / Edit employee modal) ---- */
+.form-row-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:600px){ .form-row-2{ grid-template-columns:1fr; } }
+
+.password-field{ position:relative; }
+.password-field input{ width:100%; padding-left:38px; padding-right:40px; }
+.password-field .pw-icon{
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
+  font-size:13px; color:var(--text-sub); pointer-events:none;
+}
+.password-field .pw-toggle{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  background:none; border:0; cursor:pointer;
+  width:28px; height:28px; border-radius:6px;
+  color:var(--text-main); font-size:14px;
+}
+.password-field .pw-toggle:hover{ background:#f2f4f6; }
+.password-field input.invalid{ border-color:#dc2626; }
+.pw-hint{ font-size:12px; color:var(--text-sub); margin:-4px 0 12px; }

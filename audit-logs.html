@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartRetail | Audit Logs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="purchases.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="audit-logs.css">
+<link rel="stylesheet" href="profile-dropdown.css">
+</head>
+<body>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){
+    window.location.href="login.html";
+}
+</script>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><img src="logo.png" alt="Logo"></div>
+      <div class="brand-text">
+      <h1>𝓘𝓷𝓿𝓮𝓷𝓽𝓻𝓪</h1>
+        <span>Powering Smarter Inventory</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <a href="index.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+      </div>
+
+      <p class="nav-label">Management</p>
+      <div class="nav-item">
+        <a href="products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+      </div>
+   
+
+      <p class="nav-label">Sales</p>
+      <div class="nav-item">
+        <a href="orders.html"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="invoices.html"><i class="fa-solid fa-file-invoice"></i><span>Invoices</span></a>
+      </div>
+      
+
+      <p class="nav-label">People</p>
+      <div class="nav-item">
+        <a href="employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="attendance.html"><i class="fa-solid fa-user-clock"></i><span>Attendance</span></a>
+      </div>
+
+      <p class="nav-label">Analytics</p>
+      <div class="nav-item">
+        <a href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+      </div>
+
+      <p class="nav-label">System</p>
+      <div class="nav-item">
+        <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </div>
+      <div class="nav-item active">
+        <a href="audit-logs.html"><i class="fa-solid fa-clipboard-list"></i><span>Audit Logs</span></a>
+      </div>
+      <div class="nav-item">
+        <a href="help-support.html"><i class="fa-solid fa-circle-question"></i><span>Help &amp; Support</span></a>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuToggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products, orders, customers...">
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn only-desktop" aria-label="Fullscreen">
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <h2>Audit Logs</h2>
+          <p>A read-only trail of who did what, and when, across SmartRetail.</p>
+        </div>
+        <button class="btn-primary" id="exportLogsBtn">
+          <i class="fa-solid fa-download"></i> Export CSV
+        </button>
+      </div>
+
+      <!-- Stat cards -->
+      <section class="stats-grid product-stats">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue"><i class="fa-solid fa-clipboard-list"></i></div>
+          <p class="stat-label">Total Log Entries</p>
+          <h3 class="stat-value" id="statTotalLogs">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-purple"><i class="fa-solid fa-calendar-day"></i></div>
+          <p class="stat-label">Actions Today</p>
+          <h3 class="stat-value" id="statActionsToday">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <p class="stat-label">Failed Actions</p>
+          <h3 class="stat-value" id="statFailedActions">0</h3>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-user-check"></i></div>
+          <p class="stat-label">Active Users</p>
+          <h3 class="stat-value" id="statActiveUsers">0</h3>
+        </div>
+      </section>
+
+      <!-- Filters bar -->
+      <div class="card filters-bar">
+        <div class="filter-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="logSearchInput" placeholder="Search by user, description, or IP address...">
+        </div>
+
+        <select class="pill-select" id="logModuleFilter">
+          <option value="all">All Modules</option>
+          <option value="Auth">Auth</option>
+          <option value="Products">Products</option>
+          <option value="Categories">Categories</option>
+          <option value="Inventory">Inventory</option>
+          <option value="Purchases">Purchases</option>
+          <option value="Suppliers">Suppliers</option>
+          <option value="Orders">Orders</option>
+          <option value="Customers">Customers</option>
+          <option value="Invoices">Invoices</option>
+          <option value="Returns">Returns</option>
+          <option value="Employees">Employees</option>
+          <option value="Attendance">Attendance</option>
+          <option value="Stores">Stores</option>
+          <option value="Settings">Settings</option>
+        </select>
+
+        <select class="pill-select" id="logActionFilter">
+          <option value="all">All Actions</option>
+          <option value="Login">Login</option>
+          <option value="Logout">Logout</option>
+          <option value="Created">Created</option>
+          <option value="Updated">Updated</option>
+          <option value="Deleted">Deleted</option>
+          <option value="Exported">Exported</option>
+        </select>
+
+        <select class="pill-select" id="logStatusFilter">
+          <option value="all">All Status</option>
+          <option value="success">Success</option>
+          <option value="warning">Warning</option>
+          <option value="failed">Failed</option>
+        </select>
+
+        <select class="pill-select" id="logRangeFilter">
+          <option value="all" selected>All Time</option>
+          <option value="today">Today</option>
+          <option value="7d">Last 7 Days</option>
+          <option value="30d">Last 30 Days</option>
+        </select>
+
+        <select class="pill-select" id="logSortFilter">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <!-- Bulk actions bar -->
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <span id="bulkCount">0 selected</span>
+        <div class="bulk-actions">
+          <button class="btn-secondary" id="bulkExportBtn"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn-danger-outline" id="bulkDeleteBtn"><i class="fa-solid fa-trash"></i> Delete</button>
+        </div>
+      </div>
+
+      <!-- Log table -->
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="selectAllCheckbox"></th>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Module</th>
+                <th>Description</th>
+                <th>IP Address</th>
+                <th>Status</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <!-- rows injected by audit-logs.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 0 of 0 entries</span>
+        <div class="pagination-right">
+          <select class="pill-select" id="rowsPerPageSelect">
+            <option value="10">10 / page</option>
+            <option value="25" selected>25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+          </select>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 SmartRetail Inventory Management System. All rights reserved.</span>
+        <span>Version 1.0.0</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== VIEW LOG DETAIL MODAL ===== -->
+<div class="modal-overlay" id="viewModalOverlay">
+  <div class="modal modal-lg" id="viewModal">
+    <div class="modal-head">
+      <h3 id="viewModalTitle">Log Entry Details</h3>
+      <button class="modal-close" id="viewModalClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body" id="viewModalBody">
+      <!-- injected by audit-logs.js -->
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-secondary" id="viewCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="deleteModalOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-body modal-confirm">
+      <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+      <h3>Delete this log entry?</h3>
+      <p id="deleteConfirmText">This action can't be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="audit-logs.js"></script>
+<script src="profile-dropdown.js"></script>
+</body>
+</html>

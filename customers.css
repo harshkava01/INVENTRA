@@ -1,0 +1,96 @@
+/* customers.css — styles specific to the Customers page.
+   Builds on styles.css, products.css, and purchases.css (buttons, filters, table,
+   modal, pagination, view-grid, badges) */
+
+.customer-cell{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.customer-thumb{
+  width:42px; height:42px;
+  border-radius:50%;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:15px;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.customer-thumb img{ width:100%; height:100%; object-fit:cover; }
+.customer-cell-info{ display:flex; flex-direction:column; min-width:0; }
+.customer-cell-info strong{
+  font-size:13px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:200px;
+}
+.customer-cell-info span{ font-size:11.5px; color:var(--text-sub); }
+
+/* ---- segment badges ---- */
+.badge-segment{
+  font-size:11px; font-weight:700;
+  padding:5px 11px; border-radius:20px;
+  display:inline-block; white-space:nowrap;
+}
+.badge-segment-new{ background:var(--blue-bg); color:var(--blue); }
+.badge-segment-regular{ background:#eef0f2; color:var(--text-sub); }
+.badge-segment-vip{ background:var(--orange-bg); color:#b45309; }
+.badge-segment-wholesale{ background:var(--purple-bg); color:var(--purple); }
+
+.last-order-date{ color:var(--text-sub); font-size:12.5px; white-space:nowrap; }
+
+/* ---- grid (card) view ---- */
+.customer-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding:16px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.customer-card-top{
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.customer-card-thumb{
+  width:52px; height:52px;
+  border-radius:50%;
+  background:#f2f4f6;
+  display:flex; align-items:center; justify-content:center;
+  color:#5b6572;
+  font-size:19px;
+  overflow:hidden;
+}
+.customer-card-thumb img{ width:100%; height:100%; object-fit:cover; }
+.customer-card-name{ font-size:14px; font-weight:700; }
+.customer-card-contact{ font-size:11.5px; color:var(--text-sub); }
+.customer-card-footer{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--border);
+}
+.customer-card-actions{ display:flex; gap:6px; }
+
+/* ---- view modal contact + order history ---- */
+.view-contact-block{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--border);
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:var(--text-main);
+}
+.contact-row i{
+  width:16px;
+  color:var(--text-faint);
+  font-size:12px;
+}
