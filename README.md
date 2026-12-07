@@ -60,6 +60,5 @@ Never commit real database credentials or the worker key. `config/db.php` is lis
  
 ## Author
  
-**Kashish Patel** – AI-Enabled Data Analyst
-[LinkedIn](https://linkedin.com/in/your-profile) | patelkashish9091@gmail.com
+**Harsh Kava** | harshkava06@gmail.com
  
